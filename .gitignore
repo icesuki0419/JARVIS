@@ -1,0 +1,25 @@
+# API 키 및 환경 설정
+.env
+.env.*
+!.env.example
+
+# 파이썬 가상환경
+.venv/
+venv/
+
+# 파이썬 캐시
+__pycache__/
+*.pyc
+
+# 운영체제 관련 파일
+.DS_Store
+Thumbs.db
+
+# 개인 데이터 및 기록
+*.log
+*.db
+*.sqlite3
+
+# 프로그램 빌드 파일
+build/
+dist/

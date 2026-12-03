@@ -1,11 +1,33 @@
+from config import (
+    ASSISTANT_NAME,
+    VERSION,
+    START_MESSAGE,
+    EXIT_MESSAGE
+)
+
+from assistant.brain import get_response
+
+
 def main():
     print("=" * 40)
-    print("       J.A.R.V.I.S. SYSTEM")
-    print("          VERSION 0.1")
+    print(f"       {ASSISTANT_NAME} SYSTEM")
+    print(f"          VERSION {VERSION}")
     print("=" * 40)
-    print("시스템 초기화 완료.")
-    print("안녕하세요. 자비스입니다.")
-    print("모든 시스템이 정상적으로 작동합니다.")
+
+    print(f"JARVIS: {START_MESSAGE}")
+
+    while True:
+        user_input = input("\nYOU: ").strip()
+
+        if not user_input:
+            continue
+
+        if user_input.lower() in ["종료", "exit", "quit"]:
+            print(f"JARVIS: {EXIT_MESSAGE}")
+            break
+
+        response = get_response(user_input)
+        print(f"JARVIS: {response}")
 
 
 if __name__ == "__main__":

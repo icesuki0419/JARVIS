@@ -1,3 +1,4 @@
+import re
 import asyncio
 import platform
 import subprocess
@@ -15,6 +16,15 @@ from config import (
 
 
 async def generate_voice(text, output):
+
+    # sir 앞의 쉼표와 불필요한 멈춤 제거
+    text = re.sub(
+        r"[,;:]\s+sir\b",
+        " sir",
+        text,
+        flags=re.IGNORECASE
+    )
+
     communicate = edge_tts.Communicate(
         text,
         VOICE_MODEL,

@@ -3,9 +3,30 @@ from datetime import datetime
 
 def get_current_time():
     now = datetime.now()
-    return f"현재 시간은 {now.hour}시 {now.minute}분입니다."
+    current_time = now.strftime("%I:%M %p").lstrip("0")
+
+    return f"The current time is {current_time}, sir."
 
 
 def get_current_date():
     now = datetime.now()
-    return f"오늘은 {now.year}년 {now.month}월 {now.day}일입니다."
+
+    weekdays = [
+        "Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday", "Saturday", "Sunday"
+    ]
+
+    months = [
+        "January", "February", "March",
+        "April", "May", "June",
+        "July", "August", "September",
+        "October", "November", "December"
+    ]
+
+    weekday = weekdays[now.weekday()]
+    month = months[now.month - 1]
+
+    return (
+        f"Today is {weekday}, "
+        f"{month} {now.day}, {now.year}, sir."
+    )

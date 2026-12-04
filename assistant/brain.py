@@ -7,4 +7,7 @@ def get_response(user_input):
     if response is not None:
         return response
 
-    return "아직 해당 질문에 답변할 수 없습니다."
+    return (
+        "I'm afraid I cannot process that request "
+        "at the moment, sir."
+    )
